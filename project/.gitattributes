@@ -1,1 +1,2 @@
-project/** linguist-documentation=false linguist-vendored=false
+*.ext linguist-detectable=true
+*.ext linguist-vendored=false
