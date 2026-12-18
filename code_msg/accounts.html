@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Выбор аккаунта мессенджериус</title>
+    <style>
+        body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 16px Arial; }
+        main { width: min(340px, 85vw); padding: 24px 0; }
+        .logo { display: block; aspect-ratio: 1.4; object-fit: cover; }
+        h1 { font-size: 28px; }
+        button { width: 100%; padding: 10px 14px; margin-bottom: 10px; text-align: left;
+                 border: 1px solid; background: white; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+        button:hover { color: white; background: black; }
+        button img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 10px; }
+        a { color: black; }
+    </style>
+</head>
+<body>
+<main>
+    <img class="logo" src="/logo.png" alt="мессенджериус" width="165">
+    <h1>Выберите аккаунт</h1>
+    {% for account in accounts %}
+        <form method="post" action="/choose/{{ account.id }}">
+            <button>
+                {% if account.avatar %}<img src="{{ account.avatar }}" alt="">{% endif %}
+                {{ account.username }}
+            </button>
+        </form>
+    {% endfor %}
+    <p><a href="/register">Создать аккаунт</a></p>
+    <a href="/login">Войти по паролю</a>
+</main>
+</body>
+</html>
